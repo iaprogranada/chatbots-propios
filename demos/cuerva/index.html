@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Asistente virtual Cuerva · Demo</title>
+<link rel="icon" href="avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#130E1E;--capa:#2B2634;--capa2:#1d1729;--linea:#3a3446;--texto:#fff;--suave:#b9b3c6;--acento:#FFDA00;--acento-t:#130E1E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.fondo{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1200px 600px at 85% -10%,rgba(136,168,200,.28),transparent 60%),
+ radial-gradient(900px 500px at -10% 110%,rgba(72,88,120,.35),transparent 60%),var(--fondo)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,56px);gap:16px}
+.marca{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.marca small{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--suave);text-transform:uppercase;margin-top:2px}
+.sello{font-size:12px;color:var(--suave);border:1px solid var(--linea);border-radius:999px;padding:7px 12px;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(24px,4vw,64px);padding:12px clamp(16px,4vw,56px) 40px;max-width:1280px;margin:0 auto;align-items:start}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:28px 0 18px}
+h1 em{font-style:normal;color:var(--acento)}
+.intro{font-size:18px;line-height:1.5;color:var(--suave);max-width:560px;margin:0 0 30px}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px;margin-bottom:30px}
+.dato{background:rgba(43,38,52,.6);border:1px solid var(--linea);border-radius:14px;padding:16px}
+.dato b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.dato span{font-size:13px;color:var(--suave)}
+.ventajas{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px;max-width:600px}
+.ventajas li{display:flex;gap:12px;align-items:flex-start;line-height:1.45;color:#e9e6ef}
+.ventajas li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--acento);box-shadow:0 0 12px var(--acento)}
+details{max-width:600px;background:rgba(43,38,52,.5);border:1px solid var(--linea);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+summary span{color:var(--suave);font-weight:400}
+.paginas{max-height:340px;overflow:auto;margin-top:12px;font-size:13px;line-height:1.6}
+.paginas h4{margin:12px 0 4px;color:var(--acento);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.paginas a{display:block;color:var(--suave);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paginas a:hover{color:#fff}
+/* Chat */
+.chat{position:sticky;top:16px;display:flex;flex-direction:column;height:min(720px,calc(100vh - 32px));min-height:520px;background:var(--capa2);border:1px solid var(--linea);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.cab{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--capa);border-bottom:1px solid var(--linea)}
+.cab img{width:44px;height:44px;border-radius:50%}
+.cab .t{flex:1;min-width:0}
+.cab .n{font-weight:600}
+.cab .e{font-size:12px;color:var(--suave);display:flex;align-items:center;gap:6px}
+.cab .e::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.reiniciar{background:none;border:1px solid var(--linea);color:var(--suave);border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.lista{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:var(--capa);border-bottom-left-radius:4px}
+.yo{align-self:flex-end;background:var(--acento);color:var(--acento-t);font-weight:500;border-bottom-right-radius:4px}
+.bot a{color:var(--acento)}
+.fuentes{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.fuentes a{font-size:11.5px;text-decoration:none;color:var(--suave);border:1px solid var(--linea);border-radius:999px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fuentes a:hover{color:#fff;border-color:var(--suave)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;color:#fff;border:1px solid var(--linea);border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--acento);color:var(--acento)}
+.escribiendo{display:inline-flex;gap:4px}
+.escribiendo i{width:7px;height:7px;border-radius:50%;background:var(--suave);animation:p 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+@keyframes p{0%,80%,100%{opacity:.25}40%{opacity:1}}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linea);background:var(--capa2)}
+input{flex:1;min-width:0;background:var(--capa);border:1px solid var(--linea);border-radius:12px;color:#fff;padding:13px 14px;font:inherit;font-size:16px;outline:none}
+input:focus{border-color:var(--acento)}
+.enviar{background:var(--acento);color:var(--acento-t);border:0;border-radius:12px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+.enviar:disabled{opacity:.5;cursor:default}
+.aviso{font-size:11px;color:var(--suave);padding:0 14px 10px;background:var(--capa2)}
+footer{max-width:1280px;margin:0 auto;padding:10px clamp(16px,4vw,56px) 40px;color:var(--suave);font-size:13px}
+@media (max-width:900px){main{grid-template-columns:1fr}.chat{position:relative;top:0;height:640px}h1{margin-top:8px}.datos{grid-template-columns:repeat(3,minmax(0,1fr))}.dato b{font-size:22px}}
+@media (max-width:520px){.sello{display:none}.dato{padding:12px}.dato span{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="fondo"></div>
+<header>
+  <div class="marca">Cuerva<small>Asistente virtual · demo</small></div>
+  <div class="sello">Demo privada preparada por IA Pro</div>
+</header>
+<main>
+  <section>
+    <h1>Atención al cliente <em>24 horas</em>, también cuando la oficina está cerrada.</h1>
+    <p class="intro">Este asistente con inteligencia artificial ha leído la web de Cuerva y responde al instante con su información: servicios, distribución, comercialización, renovables, innovación, prensa y artículos. Cuando hace falta una persona, deriva al equipo.</p>
+    <div class="datos">
+      <div class="dato"><b id="nPaginas">500+</b><span>páginas de su web leídas</span></div>
+      <div class="dato"><b>24/7</b><span>noches, fines de semana y festivos</span></div>
+      <div class="dato"><b>&lt;5 s</b><span>por respuesta</span></div>
+    </div>
+    <ul class="ventajas">
+      <li>Responde solo con información publicada por Cuerva y enlaza la página de donde la saca. Si no lo sabe, lo dice y da el contacto.</li>
+      <li>Nunca deja a nadie sin respuesta: fuera de horario atiende igual y, si hace falta, da los canales de contacto del equipo.</li>
+      <li>Se adapta a la imagen de su web y se instala con una línea de código, sin plataformas de terceros.</li>
+      <li>Protege datos sensibles (DNI, IBAN, tarjetas) antes de procesarlos y se presenta siempre como asistente virtual.</li>
+    </ul>
+    <details>
+      <summary>Páginas que conoce <span id="resumenPaginas"></span></summary>
+      <div class="paginas" id="paginas">Cargando…</div>
+    </details>
+  </section>
+  <section class="chat" aria-label="Chat con el asistente virtual de Cuerva">
+    <div class="cab">
+      <img src="avatar.svg" alt="">
+      <div class="t"><div class="n">Asistente virtual de Cuerva</div><div class="e">En línea · responde con IA</div></div>
+      <button class="reiniciar" type="button" id="reiniciar">Nueva consulta</button>
+    </div>
+    <div class="lista" id="lista" aria-live="polite"></div>
+    <form id="form" autocomplete="off">
+      <input id="entrada" maxlength="1000" placeholder="Escriba su pregunta…" aria-label="Su pregunta">
+      <button class="enviar" id="enviar">Enviar</button>
+    </form>
+    <div class="aviso">Asistente virtual con IA. No introduzca datos personales sensibles. Respuestas basadas en la información pública de cuervaenergia.com.</div>
+  </section>
+</main>
+<footer>Demostración preparada por IA Pro con la información pública de cuervaenergia.com. Prototipo no oficial, sin relación contractual con Cuerva.</footer>
+<script>
+(() => {
+  const SALUDO = 'Hola, soy el asistente virtual (IA) de Cuerva. Puedo ayudarle con nuestros servicios de generación renovable, distribución, comercialización, Smart Services, innovación o cualquier duda sobre la empresa. ¿En qué puedo ayudarle?';
+  const SUGERENCIAS = ['¿Qué servicios ofrece Cuerva?', '¿Sois distribuidora o comercializadora?', 'Quiero instalar placas solares en mi empresa', '¿Dónde tenéis oficinas?', '¿Cómo puedo trabajar en Cuerva?', '¿En qué proyectos de innovación participáis?'];
+  const lista = document.getElementById('lista');
+  const form = document.getElementById('form');
+  const entrada = document.getElementById('entrada');
+  const enviar = document.getElementById('enviar');
+  let historial = [];
+  let ocupado = false;
+
+  const el = (tag, cls, texto) => { const n = document.createElement(tag); if (cls) n.className = cls; if (texto != null) n.textContent = texto; return n; };
+  function conEnlaces(texto) {
+    const frag = document.createDocumentFragment();
+    const re = /(https:\/\/[^\s<>"')]+[^\s<>"').,;:!?])|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+    let ultimo = 0;
+    for (const m of texto.matchAll(re)) {
+      frag.append(texto.slice(ultimo, m.index));
+      const a = el('a', null, m[0]); a.href = m[1] ? m[1] : 'mailto:' + m[2]; a.target = '_blank'; a.rel = 'noopener';
+      frag.append(a); ultimo = m.index + m[0].length;
+    }
+    frag.append(texto.slice(ultimo));
+    return frag;
+  }
+  const bajar = () => { lista.scrollTop = lista.scrollHeight; };
+  function pintarBot(texto, fuentes = []) {
+    const b = el('div', 'm bot'); b.append(conEnlaces(texto));
+    if (fuentes.length) {
+      const f = el('div', 'fuentes');
+      for (const s of fuentes) { const a = el('a', null, '↗ ' + (s.titulo || new URL(s.url).pathname)); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.title = s.url; f.append(a); }
+      b.append(f);
+    }
+    lista.append(b); bajar();
+  }
+  function inicio() {
+    lista.textContent = ''; historial = [];
+    pintarBot(SALUDO);
+    const chips = el('div', 'chips');
+    for (const s of SUGERENCIAS) { const c = el('button', 'chip', s); c.type = 'button'; c.onclick = () => mandar(s); chips.append(c); }
+    lista.append(chips);
+  }
+  async function mandar(texto) {
+    texto = String(texto || '').trim();
+    if (!texto || ocupado) return;
+    ocupado = true; enviar.disabled = true; entrada.value = '';
+    lista.querySelector('.chips')?.remove();
+    lista.append(el('div', 'm yo', texto)); bajar();
+    const esp = el('div', 'm bot'); const p = el('span', 'escribiendo'); p.append(el('i'), el('i'), el('i')); esp.append(p); lista.append(esp); bajar();
+    let r = { respuesta: 'Disculpe, ha habido un problema de conexión. Puede escribirnos a info@cuervaenergia.com o llamar al 958 570 360.', fuentes: [] };
+    try {
+      const res = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mensaje: texto, historial }) });
+      if (res.ok) r = await res.json();
+    } catch {}
+    esp.remove();
+    pintarBot(r.respuesta, r.fuentes || []);
+    historial.push({ rol: 'usuario', texto }, { rol: 'asistente', texto: r.respuesta });
+    historial = historial.slice(-12);
+    ocupado = false; enviar.disabled = false; entrada.focus();
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); mandar(entrada.value); });
+  document.getElementById('reiniciar').onclick = inicio;
+  inicio();
+
+  // Lista de páginas que conoce el asistente, agrupadas por sección.
+  fetch('datos/paginas.json').then((r) => r.json()).then((paginas) => {
+    document.getElementById('nPaginas').textContent = paginas.length;
+    document.getElementById('resumenPaginas').textContent = `(${paginas.length})`;
+    const nombres = { cuerva: 'Cuerva', 'que-ofrecemos': 'Qué ofrecemos', innovacion: 'Innovación', 'innovacion-personas': 'Innovación y personas', comunidad: 'Comunidad (artículos y casos de éxito)', prensa: 'Prensa', recursos: 'Recursos', contacto: 'Contacto', 'politicas-legales': 'Políticas legales', '': 'Inicio' };
+    const grupos = {};
+    for (const p of paginas) { const k = new URL(p.url).pathname.split('/')[2] || ''; (grupos[k] ||= []).push(p); }
+    const orden = ['', 'cuerva', 'que-ofrecemos', 'innovacion', 'innovacion-personas', 'contacto', 'recursos', 'comunidad', 'prensa', 'politicas-legales'];
+    const caja = document.getElementById('paginas'); caja.textContent = '';
+    for (const k of [...orden, ...Object.keys(grupos).filter((g) => !orden.includes(g))]) {
+      if (!grupos[k]) continue;
+      caja.append(el('h4', null, `${nombres[k] || k} · ${grupos[k].length}`));
+      for (const p of grupos[k]) { const a = el('a', null, p.titulo || p.url); a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; a.title = p.url; caja.append(a); }
+    }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

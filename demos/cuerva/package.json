@@ -1,0 +1,1 @@
+{ "name": "cuerva-demo", "private": true, "type": "module", "engines": { "node": "22.x" } }

@@ -1,0 +1,4 @@
+{
+  "functions": { "api/chat.mjs": { "maxDuration": 60, "includeFiles": "{lib,datos}/**" } },
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}
