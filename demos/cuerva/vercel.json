@@ -1,4 +1,6 @@
 {
-  "functions": { "api/chat.mjs": { "maxDuration": 60, "includeFiles": "{lib,datos}/**" } },
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "public",
+  "functions": { "api/chat.mjs": { "maxDuration": 60, "includeFiles": "datos/**" } },
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
 }
