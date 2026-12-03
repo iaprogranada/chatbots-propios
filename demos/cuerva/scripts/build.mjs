@@ -101,5 +101,9 @@ console.log(`${paginas.length} páginas, ${trozos.length} trozos`);
 
 const publico = new URL('public/', raiz);
 fs.mkdirSync(new URL('datos/', publico), { recursive: true });
-for (const f of ['index.html', 'avatar.svg', 'datos/paginas.json']) fs.copyFileSync(new URL(f, raiz), new URL(f, publico));
+for (const f of ['avatar.svg', 'registro.js', 'datos/paginas.json']) fs.copyFileSync(new URL(f, raiz), new URL(f, publico));
+// La página carga registro.js (visitas y preguntas); se añade aquí por si el index.html no lo trae.
+let pagina = fs.readFileSync(new URL('index.html', raiz), 'utf8');
+if (!pagina.includes('registro.js')) pagina = pagina.replace('</body>', '<script src="registro.js"></script>\n</body>');
+fs.writeFileSync(new URL('index.html', publico), pagina);
 console.log('public/ listo');

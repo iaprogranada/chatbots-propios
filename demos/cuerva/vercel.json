@@ -1,6 +1,6 @@
 {
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "public",
-  "functions": { "api/chat.mjs": { "maxDuration": 60, "includeFiles": "datos/**" } },
+  "functions": { "api/chat.mjs": { "maxDuration": 60, "includeFiles": "datos/**" }, "api/panel.mjs": { "maxDuration": 60 }, "api/registro.mjs": { "maxDuration": 10 } },
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
 }

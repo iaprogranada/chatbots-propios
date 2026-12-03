@@ -4,5 +4,5 @@
   "type": "module",
   "engines": { "node": "22.x" },
   "scripts": { "build": "node scripts/build.mjs" },
-  "dependencies": { "cheerio": "1.2.0" }
+  "dependencies": { "@vercel/blob": "2.9.0", "cheerio": "1.2.0" }
 }
